@@ -10,7 +10,7 @@
         }
     ],
     "require": {
-        "php": "~8.3.0 || ~8.4.0 || ~8.5.0",
+        "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
         "phpro/api-problem": "^1.0",
         "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.0",
         "symfony/event-dispatcher": "^6.4 || ^7.4 || ^8.0",

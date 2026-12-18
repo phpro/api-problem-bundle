@@ -7,7 +7,7 @@ jobs:
         strategy:
             matrix:
                 operating-system: [ubuntu-latest]
-                php-versions: ['8.3', '8.4', '8.5']
+                php-versions: ['8.3', '8.4', '8.5', '8.6']
                 composer-options: ['', '--prefer-lowest']
             fail-fast: false
         name: PHP ${{ matrix.php-versions }} @ ${{ matrix.operating-system }} with ${{ matrix.composer-options }}
@@ -21,7 +21,7 @@ jobs:
                   tools: 'composer:v2'
                   extensions: pcov, mbstring, posix
             - name: Set env vars for latest PHP version
-              if: matrix.php-versions == '8.5'
+              if: matrix.php-versions == '8.6'
               run: |
                 export COMPOSER_IGNORE_PLATFORM_REQ=php+
                 export BOX_REQUIREMENT_CHECKER=0
@@ -43,7 +43,7 @@ jobs:
               run: composer update --prefer-dist --no-progress --ignore-platform-req=php+ ${{ matrix.composer-options }}
             - name: Run the tests
               run: php vendor/bin/grumphp run --no-interaction
-              continue-on-error: ${{ matrix.php-versions == '8.5' }}
+              continue-on-error: ${{ matrix.php-versions == '8.6' }}
               env:
                 PHP_CS_FIXER_IGNORE_ENV: 1
                 BOX_REQUIREMENT_CHECKER: 0
